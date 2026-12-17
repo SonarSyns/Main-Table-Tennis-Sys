@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e0c">
   <title>RALLY — Настільний теніс</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -10,9 +11,13 @@
   <header class="header">
     <div class="container header-inner">
       <a class="logo" href="#home"><span class="logo-mark">R</span>RALLY<span class="logo-dot">.</span></a>
-      <div class="header-actions">
-        <button class="button button-outline" data-auth="signin">Увійти</button>
-        <button class="button button-primary" data-auth="signup">Реєстрація</button>
+      <div class="header-actions" id="header-actions">
+        <button class="button button-outline" data-auth="signin" type="button">Увійти</button>
+        <button class="button button-primary" data-auth="signup" type="button">Реєстрація</button>
+      </div>
+      <div class="user-panel" id="user-panel" hidden>
+        <span id="user-label"></span>
+        <button class="button button-outline" id="logout-button" type="button">Вийти</button>
       </div>
     </div>
   </header>
@@ -25,18 +30,35 @@
         <p>Матчі, рейтинг гравців і табло — усе необхідне для гри в одному місці.</p>
         <a class="button button-primary hero-button" href="#matches">Переглянути матчі <span>↗</span></a>
       </div>
-      <div class="hero-visual" aria-hidden="true"><div class="court-line"></div><div class="ball"></div><span>PLAY THE GAME.</span></div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="court-line"></div>
+        <div class="ball"></div>
+        <span>PLAY THE GAME.</span>
+      </div>
     </section>
 
     <section class="content container" aria-label="Результати та рейтинг">
-      <div class="section-heading" id="matches"><div><span class="eyebrow">РЕЗУЛЬТАТИ</span><h2>Останні матчі</h2></div></div>
+      <div class="section-heading" id="matches">
+        <div><span class="eyebrow">РЕЗУЛЬТАТИ</span><h2>Останні матчі</h2></div>
+      </div>
       <div class="matches">
-        <div class="match"><div class="match-names"><strong>Maksym K.</strong><span>проти</span><strong>Andrii D.</strong></div><strong class="score">3 : 1</strong></div>
-        <div class="match"><div class="match-names"><strong>Olha S.</strong><span>проти</span><strong>Taras V.</strong></div><strong class="score">3 : 2</strong></div>
-        <div class="match"><div class="match-names"><strong>Ivan K.</strong><span>проти</span><strong>Maksym K.</strong></div><strong class="score">0 : 3</strong></div>
+        <div class="match">
+          <div class="match-names"><strong>Maksym K.</strong><span>проти</span><strong>Andrii D.</strong></div>
+          <strong class="score">3 : 1</strong>
+        </div>
+        <div class="match">
+          <div class="match-names"><strong>Olha S.</strong><span>проти</span><strong>Taras V.</strong></div>
+          <strong class="score">3 : 2</strong>
+        </div>
+        <div class="match">
+          <div class="match-names"><strong>Ivan K.</strong><span>проти</span><strong>Maksym K.</strong></div>
+          <strong class="score">0 : 3</strong>
+        </div>
       </div>
 
-      <div class="section-heading ranking-heading" id="ranking"><div><span class="eyebrow">ГРАВЦІ</span><h2>Рейтинг</h2></div></div>
+      <div class="section-heading ranking-heading" id="ranking">
+        <div><span class="eyebrow">ГРАВЦІ</span><h2>Рейтинг</h2></div>
+      </div>
       <div class="ranking">
         <div class="ranking-row ranking-header"><span>№</span><span>Гравець</span><span>Рейтинг</span></div>
         <div class="ranking-row"><span class="place">01</span><span class="player"><span class="avatar">MK</span>Maksym K.</span><strong>1842</strong></div>
@@ -49,18 +71,63 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><span>© 2026 SonarSyns Game Studios</span></div></footer>
+  <footer class="footer">
+    <div class="container footer-inner"><span>© 2026 SonarSyns Game Studios</span></div>
+  </footer>
 
   <div class="modal-backdrop" id="auth-modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-header"><h2 id="modal-title">Увійти</h2><button class="modal-close" id="modal-close" aria-label="Закрити">×</button></div>
-      <p>Демонстрація форми. Авторизація поки не підключена.</p>
+    <div class="modal rally-auth" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div><span class="eyebrow">RALLY ACCOUNT</span><h2 id="modal-title">Реєстрація</h2></div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Закрити">×</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" type="button" data-mode="signup">Реєстрація</button>
+        <button class="auth-tab" type="button" data-mode="signin">Увійти</button>
+      </div>
+
       <form id="auth-form">
-        <label for="email">Електронна пошта</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
-        <label for="password">Пароль</label><input id="password" type="password" minlength="6" required placeholder="Мінімум 6 символів">
-        <button class="button button-primary" type="submit">Продовжити</button>
+        <div id="registration-fields">
+          <label for="account-role">Тип акаунта</label>
+          <select id="account-role">
+            <option value="player">Учасник</option>
+            <option value="judge">Суддя</option>
+            <option value="owner">Власник турнірів</option>
+          </select>
+
+          <div id="name-field">
+            <label for="display-name">Ім'я або назва організації</label>
+            <input id="display-name" type="text" maxlength="80" placeholder="Наприклад, RALLY Club">
+          </div>
+
+          <div id="organization-field" hidden>
+            <label for="organization-id">Код організації / турніру</label>
+            <input id="organization-id" type="text" autocomplete="off" placeholder="Код, який надав власник">
+            <p class="field-hint">Попросіть у власника організації код для подання заявки судді.</p>
+          </div>
+
+          <div id="owner-code-field" hidden>
+            <label for="owner-code">Персональний код власника</label>
+            <input id="owner-code" type="text" autocomplete="off" placeholder="Код, який надав RALLY">
+            <p class="field-hint">Код видає адміністратор платформи після оформлення реєстрації.</p>
+          </div>
+
+          <p class="role-description" id="role-description">Створіть акаунт та реєструйтеся на турніри.</p>
+        </div>
+
+        <label for="email">Електронна пошта</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+
+        <label for="password">Пароль</label>
+        <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Мінімум 6 символів">
+
+        <button class="button button-primary auth-submit" id="auth-submit" type="submit">Створити акаунт</button>
+        <p id="auth-message" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
+
+  <script type="module" src="firebase.js"></script>
 </body>
 </html>
