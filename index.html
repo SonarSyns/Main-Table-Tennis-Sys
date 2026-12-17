@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -72,13 +73,19 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner"><span>© 2026 SonarSyns Game Studios</span></div>
+    <div class="container footer-inner">
+      <span>© 2026 SonarSyns Game Studios</span>
+    </div>
   </footer>
 
+  <!-- Вікно входу та реєстрації -->
   <div class="modal-backdrop" id="auth-modal" hidden>
     <div class="modal rally-auth" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
-        <div><span class="eyebrow">RALLY ACCOUNT</span><h2 id="modal-title">Реєстрація</h2></div>
+        <div>
+          <span class="eyebrow">RALLY ACCOUNT</span>
+          <h2 id="modal-title">Реєстрація</h2>
+        </div>
         <button class="modal-close" id="modal-close" type="button" aria-label="Закрити">×</button>
       </div>
 
@@ -87,7 +94,7 @@
         <button class="auth-tab" type="button" data-mode="signin">Увійти</button>
       </div>
 
-      <form id="auth-form">
+      <form id="auth-form" novalidate>
         <div id="registration-fields">
           <label for="account-role">Тип акаунта</label>
           <select id="account-role">
@@ -113,21 +120,26 @@
             <p class="field-hint">Код видає адміністратор платформи після оформлення реєстрації.</p>
           </div>
 
-          <p class="role-description" id="role-description">Створіть акаунт та реєструйтеся на турніри.</p>
+          <p class="role-description" id="role-description">
+            Створіть акаунт та реєструйтеся на турніри.
+          </p>
         </div>
 
         <label for="email">Електронна пошта</label>
         <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
 
         <label for="password">Пароль</label>
-        <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Мінімум 6 символів">
+        <input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Мінімум 6 символів">
 
-        <button class="button button-primary auth-submit" id="auth-submit" type="submit">Створити акаунт</button>
+        <button class="button button-primary auth-submit" id="auth-submit" type="submit">
+          Створити акаунт
+        </button>
         <p id="auth-message" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
 
-  <script type="module" src="firebase.js"></script>
+  <!-- Підключення JavaScript -->
+  <script src="script.js" defer></script>
 </body>
 </html>
